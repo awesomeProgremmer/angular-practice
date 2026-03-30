@@ -1,0 +1,70 @@
+<p>registration works!</p>
+<h2>User Registration</h2>
+
+<form  #registrationForm="ngForm" (ngSubmit)="onSubmit()" >
+    <div>
+        <label>Name: </label>
+        <input type="text" name="name"
+          [(ngModel)]="user.name"
+          placeholder="fill user name please" 
+          #name="ngModel"
+          minlength="3"
+          required >
+      <div *ngIf="name.invalid && name.touched">
+        <span *ngIf="name.errors?.['required']">
+        ❌ Name is required!
+      </span>
+      </div>
+   
+   
+    </div>
+
+    <div>
+        <label>Email: </label>
+        <input 
+        type="email" name="email"
+         [(ngModel)]="user.email" placeholder="fill email please"  
+         #email="ngModel"
+         required >
+         <div *ngIf="email.invalid && email.touched" >
+            <span *ngIf ="email.errors?.['required']">
+             ❌ Email is required!
+            </span>
+            <span *ngIf = "email.errors?.['email']">
+                Enter valid email
+
+            </span>
+
+         </div>
+    </div>
+    <div>
+        <label>Phone: </label>
+        <input type="tel" name="phone"
+         [(ngModel)]="user.phone"
+          placeholder="fill the phon number please" 
+          #phone="ngModel"
+          patter = "[0-9]{10}"
+          required >
+          <div *ngIf="phone.invalid && phone.touched">
+            <span *ngIf="phone.errors?.['required']">
+             ❌ Phone is required!
+            </span>
+            <span *ngIf="phone.errors?.['pattern']">
+               Enter 10 digit number    
+            </span>
+
+          </div>
+    </div>
+
+    <button type="submit" [disabled]="registrationForm.invalid">Register</button>
+
+
+</form>
+
+
+<div *ngIf="user.name">
+  <h3>Submitted Data:</h3>
+  <p>Name: {{ user.name }}</p>
+  <p>Email: {{ user.email }}</p>
+  <p>Phone: {{ user.phone }}</p>
+</div>

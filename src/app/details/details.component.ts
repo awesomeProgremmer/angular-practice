@@ -21,7 +21,7 @@ export class DetailsComponent implements OnInit {
   }
 
   ngOnInit() {
-  // This updates EVERY TIME id changes! ✅
+  // This updates EVERY TIME id changes! 
   this.router.paramMap.subscribe(params => {
     const id = params.get('id');
     console.log('ID:', id);

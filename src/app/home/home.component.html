@@ -14,11 +14,11 @@
          <b> Name</b>{{user.name}}<br>   
          <b>Email</b> {{user.email}}<br> 
          <b>Phone</b>{{user.phone}}<br>
-         <button (click)="selectUser(user)"> View Detail</button>
+         <button (click)="goToDetails(user.id)"> View Detail</button>
          
     </li>
 </ul>
-<app-details [user]="selectedUser"></app-details>
+
 <nav>
     <a routerLink="details">Details</a>|&nbsp;
     <a routerLink="status">Status</a>

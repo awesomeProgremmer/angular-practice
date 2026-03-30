@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Route, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { UserService } from '../user.service';
 import { CommonModule } from '@angular/common';
 import { DetailsComponent } from '../details/details.component';
@@ -8,7 +8,7 @@ import { User } from '../user';
 @Component({
   selector: 'app-home',
   standalone:true,
-  imports: [RouterOutlet, RouterLink,CommonModule,DetailsComponent ],
+  imports: [RouterOutlet, RouterLink,CommonModule],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css']
   })
@@ -18,7 +18,9 @@ import { User } from '../user';
 
     totalUser: number = 0;
 
-    constructor(private userService: UserService){
+    constructor(private userService: UserService,
+      private router: Router
+    ){
 
     }
 
@@ -37,7 +39,7 @@ import { User } from '../user';
      } ,
 
      complete: () => {
-      console.log('done')
+      console.log('home:done ')
      }
     }
     );
@@ -45,6 +47,12 @@ import { User } from '../user';
   
   selectUser(user:User){
     this.selectedUser = user;
+  }
+
+  goToDetails(id: number){
+    console.log('Button clicked! id:', id); // 
+    this.router.navigate(['/home/details',id])
+
   }
 
 

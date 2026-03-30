@@ -9,7 +9,7 @@
         component:HomeComponent,
         children:[
             {
-            path:'details',
+            path:'details/:id',
             loadComponent: () => import('./details/details.component')
             .then(m => m.DetailsComponent)
             },

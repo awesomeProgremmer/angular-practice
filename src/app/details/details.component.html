@@ -1,14 +1,9 @@
 <p>details works!</p>
 
-<div *ngIf="user" style="
-border: 1px solid #ccc;
-border-radius: 8px;
-padding: 15px;
-margin: 10px;
-width: 300px;
-box-shadow: 2px 2px 5px grey;
-">
-<b>Name</b>{{user.name}}<br>
-<b>Email</b>{{user.email}}<br>
-<b>Name</b>{{user.phone}}<br>
+<div *ngIf="user">
+  <h3>👤 User Details</h3>
+  <p><b>ID:</b> {{ user.id }}</p>
+  <p><b>Name:</b> {{ user.name }}</p>
+  <p><b>Email:</b> {{ user.email }}</p>
+  <p><b>Phone:</b> {{ user.phone }}</p>
 </div>

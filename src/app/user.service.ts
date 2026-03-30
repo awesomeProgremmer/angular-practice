@@ -17,6 +17,6 @@ export class UserService {
     return this.http.get<any[]>(this.apiUrl);
   }
   getUserById(id:number): Observable <any> {
-    return this.http.get(`$ {this.apiUrl}/${id}`);
+    return this.http.get(`${this.apiUrl}/${id}`);
   }
 }

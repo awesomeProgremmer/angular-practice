@@ -1,0 +1,7 @@
+<p>orderby works!</p>
+<h2>Users</h2>
+<ul>
+    <li *ngFor="let user of users| order:'age'">
+        {{user.name}} - {{user.age}}
+    </li>
+</ul>

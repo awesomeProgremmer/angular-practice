@@ -4,6 +4,7 @@
     import { TodolistComponent } from './todolist/todolist.component';
 import { LiveSearchComponent } from './live-search/live-search.component';
 import { OperatorDemoComponent } from './operator-demo/operator-demo.component';
+import { OrderbyComponent } from './orderby/orderby.component';
     
 
     export const routes: Routes = [
@@ -44,6 +45,11 @@ import { OperatorDemoComponent } from './operator-demo/operator-demo.component';
         {
           path:'operators',
           component:OperatorDemoComponent
+
+        },
+        {
+          path:'pipe',
+          component:OrderbyComponent
 
         },
         {path:'', redirectTo:'home', pathMatch:'full'},

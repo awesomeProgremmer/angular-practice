@@ -1,0 +1,53 @@
+<p>registration-reactive works!</p>
+
+<button (click)="print()"> print</button>
+<form [formGroup]="registrationForm"  (ngSubmit)= "onSubmit()"  >
+
+    <div>
+        <label>Name: </label>
+        <input id="name" type="text" formControlName="name" placeholder="fill user name please">
+        <div *ngIf ="registrationForm.get('name')?.invalid && registrationForm.get('name')?.touched">
+            <span *ngIf="registrationForm.get('name')?.errors?.['required']">Name is requiered</span>
+            <span *ngIf="registrationForm.get('name')?.errors?.['minlength']">Name must be at least of lenght 3</span>
+
+        </div>
+
+    </div>
+
+
+    <div>
+        <label>Email:</label>
+        <input id="email" type="email" formControlName="email" placeholder="fill user email please">
+        <div *ngIf="registrationForm.get('email')?.invalid && registrationForm.get('email')?.touched" >
+            <span *ngIf="registrationForm.get('email')?.errors?.['required']">
+                Please give your email
+
+            </span>
+
+            <span *ngIf="registrationForm.get('phone')?.errors?.['email']">
+                Enter valid email
+
+            </span>
+
+        </div>
+
+
+    </div>
+
+    <div>
+        <label>Phone:</label>
+        <input id="phone" type="tel" formControlName="phone" placeholder="fill phone please">
+        <div *ngIf="registrationForm.get('phone')?.invalid && registrationForm.get('phone')?.touched">
+            <span *ngIf="registrationForm.get('phone')?.errors?.['required']">
+                 Phone number required
+            </span>
+             <span *ngIf="registrationForm.get('phone')?.errors?.['pattern']">
+                Enter 10 digit phone number
+             </span>
+        </div>
+
+    </div>
+
+    <button type = "submit" [disabled]="registrationForm.invalid">register</button>
+
+</form>

@@ -42,6 +42,10 @@ import { DetailsComponent } from './details/details.component';
                  loadComponent: ()=> import('./registration/registration.component')
                  .then(m =>m.RegistrationComponent)
             },
+            { path:'reactive-registration',
+              loadComponent: () => import('./registration-reactive/registration-reactive.component')
+              .then(m => m.RegistrationReactiveComponent)
+            },
 
             {path:'', redirectTo:'home', pathMatch:'full'},
             {path:'**', redirectTo:'home'}

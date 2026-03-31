@@ -2,6 +2,8 @@
     import { HomeComponent } from './home/home.component';
     import { AboutComponent } from './about/about.component';
     import { TodolistComponent } from './todolist/todolist.component';
+import { LiveSearchComponent } from './live-search/live-search.component';
+import { OperatorDemoComponent } from './operator-demo/operator-demo.component';
     
 
     export const routes: Routes = [
@@ -31,6 +33,18 @@
         {path:'todo',
         loadComponent: () => import('./todolist/todolist.component')
         .then(m => m.TodolistComponent)
+        },
+
+        {
+          path:'live-search',
+          component:LiveSearchComponent
+
+        },
+
+        {
+          path:'operators',
+          component:OperatorDemoComponent
+
         },
         {path:'', redirectTo:'home', pathMatch:'full'},
         {path:'**', redirectTo:'home'}

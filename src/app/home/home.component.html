@@ -1,23 +1,23 @@
 <p>home works!</p>
 
 
-
 <h2>User List</h2>
+
 <ul>
-    <li *ngFor ="let user of users  " style="
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 15px;
-  margin: 10px;
-  width: 300px;
-  box-shadow: 2px 2px 5px grey;">
-         <b> Name</b>{{user.name}}<br>   
-         <b>Email</b> {{user.email}}<br> 
-         <b>Phone</b>{{user.phone}}<br>
-         <button (click)="goToDetails(user.id)"> View Detail</button>
-         
-    </li>
+  <li *ngFor="let user of pagedUsers" style="border: 1px solid #ccc; border-radius: 8px; padding: 15px; margin: 10px; width: 300px; box-shadow: 2px 2px 5px grey;">
+    <b>Name</b>{{user.name}}<br>
+    <b>Email</b> {{user.email}}<br>
+    <b>Phone</b>{{user.phone}}<br>
+    <button (click)="goToDetails(user.id)">View Detail</button>
+  </li>
 </ul>
+
+<div style="display: flex; align-items: center; gap: 12px; margin: 10px;">
+  <button (click)="prevPage()" [disabled]="currentPage === 0">Previous</button>
+  <span>Page {{currentPage + 1}} of {{totalPages}}</span>
+  <button (click)="nextPage()" [disabled]="currentPage === totalPages - 1">Next</button>
+</div>
+The key change is replacing users with pagedUsers in the *ngFor. This slices the array to only 2 users at a time, and the Previous/Next buttons update currentPage to navigate through them.
 
 <nav>
     <a routerLink="details">Details</a>|&nbsp;

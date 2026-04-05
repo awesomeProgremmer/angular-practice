@@ -18,6 +18,21 @@ import { User } from '../user';
 
     totalUser: number = 0;
 
+    currentPage = 0;
+pageSize = 2;
+
+get pagedUsers() {
+  const start = this.currentPage * this.pageSize;
+  return this.users.slice(start, start + this.pageSize);
+}
+
+get totalPages() {
+  return Math.ceil(this.users.length / this.pageSize);
+}
+
+prevPage() { if (this.currentPage > 0) this.currentPage--; }
+nextPage() { if (this.currentPage < this.totalPages - 1) this.currentPage++; }
+
     constructor(private userService: UserService,
       private router: Router
     ){

@@ -1,0 +1,19 @@
+<p>employee-search works!</p>
+
+<div class="container">
+
+  <h2>Employee Search</h2>
+
+  <input
+    type="text"
+    [formControl]="searchControl"
+    placeholder="Search employee by name">
+
+  <br><br>
+
+  <div *ngFor="let employee of employees" class="card">
+    <h3>{{ employee.name }}</h3>
+    <p>Salary: {{ employee.salary}}</p>
+  </div>
+
+</div>

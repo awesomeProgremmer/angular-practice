@@ -1,0 +1,19 @@
+<h2>RxJS from() Demo</h2>
+
+<button (click)="processEmployees()">
+  Process Employees
+</button>
+
+<hr>
+
+<div *ngFor="let employee of processedEmployees">
+
+  <p>
+    {{ employee.id }}
+    -
+    {{ employee.name }}
+    -
+    ₹{{ employee.salary }}
+  </p>
+
+</div>

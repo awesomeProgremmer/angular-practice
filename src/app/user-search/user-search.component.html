@@ -1,0 +1,7 @@
+<input type="text" [formControl]="searchControl" placeholder="Search users (min 3 chars)..." />
+
+<ul>
+  <li *ngFor="let user of users">
+    {{ user.name }} — {{ user.email }}
+  </li>
+</ul>
